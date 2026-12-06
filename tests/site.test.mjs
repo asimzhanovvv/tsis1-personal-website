@@ -178,6 +178,37 @@ for (const lang of ["en", "kk"]) {
   await ctx.close();
 }
 
+// T-17 Phone address bar (friend test, defect D14): a height-only resize at the page end must not change the page height
+{
+  const { ctx, page } = await open("en", { width: 390, height: 664 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(400);
+  const pins = () => page.evaluate(() => [".projects", "#skillsPin"].map(q => document.querySelector(q)?.style.height || "").join("|"));
+  const h1 = await pins();
+  await page.setViewportSize({ width: 390, height: 744 });
+  await page.waitForTimeout(400);
+  const h2 = await pins();
+  const curtain = await page.evaluate(() => getComputedStyle(document.getElementById("langfx")).visibility);
+  record("T-17", "Address bar resize keeps pinned scene heights; idle language curtain is hidden", h1 === h2 && curtain === "hidden", JSON.stringify({ before: h1, after: h2, curtain }));
+  await ctx.close();
+}
+
+// T-18 Touch (defects D15, D16): page zoom off, a drag on the avatar face does not scroll the page
+{
+  const { ctx, page } = await open("en", { width: 390, height: 844 }, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const r = await page.evaluate(() => {
+    const ta = getComputedStyle(document.documentElement).touchAction;
+    const w = document.getElementById("avatar"), b = w.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height * .45;
+    const t = new Touch({ identifier: 1, target: w, clientX: x, clientY: y });
+    const ev = new TouchEvent("touchstart", { touches: [t], targetTouches: [t], changedTouches: [t], cancelable: true, bubbles: true });
+    w.dispatchEvent(ev);
+    return { ta, faceBlocksScroll: ev.defaultPrevented };
+  });
+  record("T-18", "Pinch and double-tap zoom off; a touch on the avatar face does not scroll", r.ta === "pan-x pan-y" && r.faceBlocksScroll, JSON.stringify(r));
+  await ctx.close();
+}
+
 await browser.close();
 const pass = results.filter(r => r.ok).length;
 console.log(`\n${pass}/${results.length} checks passed`);

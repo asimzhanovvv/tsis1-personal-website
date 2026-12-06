@@ -226,6 +226,11 @@
       brush.px = px; brush.py = py;
     }
   }, { passive: true });
+  // On touch screens a drag that starts on the face moves the face, not the page.
+  wrap.addEventListener("touchstart", function (e) {
+    var t = e.touches[0], uv = toUv(t.clientX, t.clientY);
+    if (solid(uv[0], uv[1])) e.preventDefault();
+  }, { passive: false });
   wrap.addEventListener("pointerdown", function (e) {
     var now = performance.now(), uv = toUv(e.clientX, e.clientY);
     if (!solid(uv[0], uv[1])) return;

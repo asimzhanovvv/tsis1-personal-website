@@ -859,7 +859,13 @@
     loadGitHub();
 
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", function () { layout(); update(); });
+    // Phones fire resize when the address bar shows or hides near the page end.
+    // Re-measuring the pinned scenes then changes the page height and the
+    // footer jumps up and down, so only width changes trigger a new layout.
+    var lastW = innerWidth;
+    addEventListener("resize", function () { if (!desktop() && innerWidth === lastW) return; lastW = innerWidth; layout(); update(); });
+    // iOS Safari ignores touch-action for pinch, so block its gesture events.
+    ["gesturestart", "gesturechange"].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false }); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); update(); });
     // Pause previews that scroll out of view
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en.forEach(function (e) { if (!e.isIntersecting) $$(".pcard.playing").forEach(function (c) { setPlaying(c, false); }); }); }).observe(E.projects);

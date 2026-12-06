@@ -325,7 +325,8 @@ em,i,.it,em.it{font-style:normal}
 .clock{display:none}
 
 /* ---------- Language curtain ---------- */
-.langfx{background:var(--accent);color:#fff}
+.langfx{background:var(--accent);color:#fff;visibility:hidden}
+.langfx.in,.langfx.out{visibility:visible}
 .langfx span{font-weight:900;letter-spacing:-.06em}
 
 /* ---------- Footer ---------- */
@@ -765,3 +766,6 @@ em,i,.it,em.it{font-style:normal}
 :root,[data-theme=dark]{--mute2:#74747e}
 .step{opacity:.7}
 .step b small{opacity:1;color:var(--text)}
+
+/* ---------- Touch: no page zoom on double tap or pinch ---------- */
+html{touch-action:pan-x pan-y}

@@ -123,6 +123,18 @@
     "id": "T-15",
     "name": "Performance: first load under 4 MB and DOMContentLoaded under 2.5 s locally",
     "ok": true,
-    "evidence": "{\"kb\":1378,\"requests\":19,\"dcl\":332}"
+    "evidence": "{\"kb\":1379,\"requests\":19,\"dcl\":304}"
+  },
+  {
+    "id": "T-17",
+    "name": "Address bar resize keeps pinned scene heights; idle language curtain is hidden",
+    "ok": true,
+    "evidence": "{\"before\":\"2973.4px|3329px\",\"after\":\"2973.4px|3329px\",\"curtain\":\"hidden\"}"
+  },
+  {
+    "id": "T-18",
+    "name": "Pinch and double-tap zoom off; a touch on the avatar face does not scroll",
+    "ok": true,
+    "evidence": "{\"ta\":\"pan-x pan-y\",\"faceBlocksScroll\":true}"
   }
 ]
