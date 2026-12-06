@@ -16,3 +16,6 @@ AddType font/woff2 .woff2
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
 </IfModule>
+
+# No directory listings
+Options -Indexes
