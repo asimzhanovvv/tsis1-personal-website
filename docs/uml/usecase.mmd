@@ -1,0 +1,19 @@
+flowchart LR
+  V((Visitor)):::actor
+  R((Recruiter)):::actor
+  T((Teacher)):::actor
+  subgraph Site[Personal website]
+    UC1([Read introduction])
+    UC2([Switch language kk / ru / en])
+    UC3([Switch light / dark theme])
+    UC4([Browse education and subjects])
+    UC5([Open a project link])
+    UC6([Play with the avatar])
+    UC7([Contact via Telegram / email / GitHub])
+    UC8([Read privacy statement])
+  end
+  V --- UC1 & UC2 & UC3 & UC6 & UC8
+  R --- UC1 & UC5 & UC7
+  T --- UC4 & UC2 & UC8
+  UC5 -. extends .-> UC7
+  classDef actor fill:#9a0f27,color:#fff,stroke:#9a0f27

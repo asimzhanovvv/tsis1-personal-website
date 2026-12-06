@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Browser
+    HTML[index.html<br/>semantic markup, data-i18n keys]
+    subgraph CSS
+      S1[style.css<br/>base layout]
+      S2[style-v4.css<br/>tokens, themes, responsive]
+    end
+    subgraph JS
+      C1[content.js + content-v4.js<br/>SITE: i18n kk/ru/en, projects, links]
+      M[main-v4.js<br/>render, setLang, theme, scroll scenes]
+      A[avatar.js<br/>WebGL sheet, gaze, expressions]
+    end
+    LS[(localStorage<br/>lang, theme)]
+    ATL[[img/avatar atlas-768 / atlas-448]]
+  end
+  subgraph Hosting[InfinityFree, Apache]
+    HT[.htaccess<br/>HTTPS redirect, headers, ErrorDocument]
+    ERR[400 / 403 / 404 / 500.html]
+  end
+  GH[(api.github.com<br/>public profile)]
+  HTML --> CSS
+  HTML --> JS
+  C1 --> M
+  M --> LS
+  M --> GH
+  A --> ATL
+  M -. hearts on Telegram button .-> A
+  HT --> ERR
+  HT --> HTML

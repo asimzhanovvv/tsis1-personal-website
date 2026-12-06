@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant M as Language menu (index.html)
+  participant J as main-v4.js setLang()
+  participant C as content.js / content-v4.js (SITE.i18n)
+  participant S as localStorage
+  participant D as DOM
+  V->>M: opens menu, picks "KK"
+  M->>J: setLang("kk", animate)
+  J->>D: remember section at top of viewport (anchor)
+  J->>C: read SITE.i18n.kk
+  C-->>J: texts, labels, meta
+  J->>D: set html lang, title, meta description
+  J->>D: fill every [data-i18n] node, re-render lists
+  J->>S: save lang = "kk"
+  J->>D: update URL ?lang=kk (history.replaceState)
+  J->>D: scroll back to the same section (anchor)
+  D-->>V: same section, now in Kazakh
