@@ -73,8 +73,8 @@
   function splitHero() {
     $$("[data-split]").forEach(function (el) {
       var text = get(T, el.getAttribute("data-split")) || "";
-      el.setAttribute("aria-label", text);
-      el.innerHTML = Array.from(text).map(function (ch, i) {
+      el.removeAttribute("aria-label");
+      el.innerHTML = '<span class="sr-only">' + esc(text) + "</span>" + Array.from(text).map(function (ch, i) {
         return '<span class="mask" aria-hidden="true"><span class="ch" style="--i:' + i + '">' + esc(ch) + "</span></span>";
       }).join("");
     });
@@ -83,8 +83,8 @@
   var HOT = /^(KBTU|КБТУ|ҚБТУ|AI|ИИ|ЖИ|frontend|фронтенд|detail|деталям|ұсақ-түйекке)/i;
   function splitWords() {
     var el = $("#statementText"), text = T.statement;
-    el.setAttribute("aria-label", text);
-    el.innerHTML = text.split(/\s+/).map(function (w) {
+    el.removeAttribute("aria-label");
+    el.innerHTML = '<span class="sr-only">' + esc(text) + "</span>" + text.split(/\s+/).map(function (w) {
       return '<span class="w' + (HOT.test(w.replace(/[«».,]/g, "")) ? " hot" : "") + '" aria-hidden="true">' + esc(w) + "</span>";
     }).join(" ");
   }
@@ -172,7 +172,7 @@
     var col = ["4", "5", "6", "7", "8"].map(function (d) { return "<i>" + d + "</i>"; }).join("");
     $("#cal").innerHTML =
       '<div class="gc__top"><span>' + esc(C.lines[0]) + " · " + esc(C.lines[1]) + '</span><span class="gc__badge">' + esc(C.lines[2]) + "</span></div>" +
-      '<div class="gc__year" aria-label="2028"><span>202</span><span class="gc__roll"><span class="gc__col">' + col + "</span></span></div>" +
+      '<div class="gc__year"><span class="sr-only">2028</span><span aria-hidden="true">202</span><span class="gc__roll" aria-hidden="true"><span class="gc__col">' + col + "</span></span></div>" +
       '<div class="gc__track"><span class="gc__fill"></span><span class="gc__dot"></span></div>' +
       '<ol class="gc__years">' + ys.map(function (y, k) { return '<li style="--k:' + k + '"' + (k === 4 ? ' class="end"' : "") + "><b>" + y + "</b>" + (k === 4 ? "<span>" + esc(C.month) + "</span>" : "") + "</li>"; }).join("") + "</ol>";
   }
@@ -320,6 +320,9 @@
   function setLang(lang, animate) {
     T = SITE.i18n[lang] || SITE.i18n.ru;
     var apply = function () {
+      /* remember which section the visitor is reading, so a re-render does not move them */
+      var secs = $$("main section[id]"), anchor = null, off = 0;
+      for (var si = 0; si < secs.length; si++) { var rr = secs[si].getBoundingClientRect(); if (rr.top <= 80 && rr.bottom > 80) { anchor = secs[si]; off = 80 - rr.top; break; } }
       current = lang; root.lang = lang;
       document.title = T.meta.title;
       var md = $('meta[name="description"]'); if (md) md.content = T.meta.description;
@@ -328,12 +331,16 @@
         el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) { var kv = pair.split(":"), v = get(T, kv[1]); if (v) el.setAttribute(kv[0], v); });
       });
       splitHero(); splitWords(); render(); rotate(true); italicize();
-      $("#langCode").textContent = lang.toUpperCase();
+      $("#langCode").textContent = lang.toUpperCase(); $("#langBtn").setAttribute("aria-label", lang.toUpperCase() + " · " + T.ui.language);
       $$("#langMenu [data-lang]").forEach(function (li) { li.setAttribute("aria-selected", li.dataset.lang === lang ? "true" : "false"); });
       applyTheme(root.dataset.theme);
       store.set("lang", lang);
       try { var url = new URL(location.href); url.searchParams.set("lang", lang); history.replaceState(null, "", url.pathname + url.search + url.hash); } catch (e) { /* file:// */ }
       afterRender();
+      if (anchor) {
+        var keep = function () { var top = anchor.getBoundingClientRect().top + scrollY; window.scrollTo({ top: Math.max(0, top - 80 + Math.min(off, anchor.offsetHeight - 1)), behavior: "instant" }); };
+        keep(); requestAnimationFrame(function () { keep(); requestAnimationFrame(keep); });
+      }
       if (S.inited) initPortrait();
       var hint = $("#tgHint"); if (hint.classList.contains("show")) hint.textContent = T.ui.caught;
       if (tgLive.on) tgLive.start();
@@ -807,7 +814,7 @@
   }
   function initPortrait() {
     if (!E.portrait) { E.portrait = $("#portrait"); E.portrait.addEventListener("click", function () { E.portrait.classList.toggle("zoom"); }); }
-    var line = $(".hero__line--a"); if (line && E.portrait) line.appendChild(E.portrait);
+    /* the hero photo is replaced by the living avatar; the figure stays out of the heading */
     if (!E.portrait.dataset.done) { E.portrait.dataset.done = 1; photoSlot(E.portrait, SITE.photo, T.ui.photo); }
     photoSlot($("#photo2"), SITE.photo2, T.ui.photo);
   }

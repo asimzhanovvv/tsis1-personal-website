@@ -225,7 +225,7 @@ window.SITE = {
         kicker: "Contact", title: "Let's talk",
         sub: "The easiest way to reach me is Telegram. For study or work questions, use my university email.",
         privacyTitle: "Privacy",
-        privacy: "This site shows only what I chose to publish: no phone number, home address, grades or documents. No cookies, trackers or analytics. Your language choice is stored only in your browser. Company logos load from Google's favicon service, and the Garmi demo loads from its own site."
+        privacy: "This site shows only what I chose to publish: no phone number, home address, grades or documents. No cookies, trackers or analytics. Your language choice is stored only in your browser. Company logos load from Google's favicon service, the GitHub card from the public GitHub API, and the Garmi demo from its own site."
       },
       footer: { made: "Designed and vibe-coded by Radmir, 2026." }
     },
@@ -389,7 +389,7 @@ window.SITE = {
         kicker: "Контакты", title: "Давайте общаться",
         sub: "Быстрее всего со мной связаться в Telegram. По учёбе и работе пишите на университетскую почту.",
         privacyTitle: "Конфиденциальность",
-        privacy: "На сайте только то, что я сам решил опубликовать: без номера телефона, домашнего адреса, оценок и документов. Никаких cookie, трекеров и аналитики. Выбранный язык хранится только в вашем браузере. Логотипы компаний загружаются через сервис иконок Google, а демо Garmi с его собственного сайта."
+        privacy: "На сайте только то, что я сам решил опубликовать: без номера телефона, домашнего адреса, оценок и документов. Никаких cookie, трекеров и аналитики. Выбранный язык хранится только в вашем браузере. Логотипы компаний загружаются через сервис иконок Google, карточка GitHub через открытый GitHub API, а демо Garmi с его собственного сайта."
       },
       footer: { made: "Дизайн и вайб-кодинг: Радмир, 2026." }
     },
@@ -553,7 +553,7 @@ window.SITE = {
         kicker: "Байланыс", title: "Хабарласайық",
         sub: "Маған ең жылдам Telegram арқылы жазуға болады. Оқу мен жұмыс сұрақтары бойынша университет поштасына жазыңыз.",
         privacyTitle: "Құпиялық",
-        privacy: "Сайтта тек мен өзім жариялауды шешкен ақпарат бар: телефон нөмірі, үй мекенжайы, бағалар және құжаттар жоқ. Cookie, трекер немесе аналитика қолданылмайды. Таңдалған тіл тек сіздің браузеріңізде сақталады. Компания логотиптері Google белгішелер сервисі арқылы, ал Garmi демосы өз сайтынан жүктеледі."
+        privacy: "Сайтта тек мен өзім жариялауды шешкен ақпарат бар: телефон нөмірі, үй мекенжайы, бағалар және құжаттар жоқ. Cookie, трекер немесе аналитика қолданылмайды. Таңдалған тіл тек сіздің браузеріңізде сақталады. Компания логотиптері Google белгішелер сервисі арқылы, GitHub карточкасы ашық GitHub API арқылы, ал Garmi демосы өз сайтынан жүктеледі."
       },
       footer: { made: "Дизайн және вайб-кодинг: Радмир, 2026." }
     }

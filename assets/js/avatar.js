@@ -169,7 +169,9 @@
   var nextBlink = 0, blinkStep = -1, blinkT = 0;
   var leanX = 0, leanY = 0, lvX = 0, lvY = 0, wantLean = [0, 0];
 
-  var fileOf = function (cell) { return cell; };
+  /* two generated diagonals came out too subtle; the strong side glances read better */
+  var ALIAS = { sw: "w", nw: "w" };
+  var fileOf = function (cell) { return ALIAS[cell] || cell; };
   function setFace(n, ms) { logical = n; logicalMs = ms; }
   function setEye(cell, ms) { if (fileOf(cell) in IDS) { eyeNow = cell; eyeNowMs = ms; } }
   function show(n, ms, now) {
