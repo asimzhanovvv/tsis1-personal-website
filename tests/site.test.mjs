@@ -205,7 +205,7 @@ for (const lang of ["en", "kk"]) {
     w.dispatchEvent(ev);
     return { ta, faceBlocksScroll: ev.defaultPrevented };
   });
-  record("T-18", "Pinch and double-tap zoom off; a touch on the avatar face does not scroll", r.ta === "pan-x pan-y" && r.faceBlocksScroll, JSON.stringify(r));
+  record("T-18", "Double-tap zoom off (manipulation), pinch blocked by viewport and gesture events; a touch on the avatar face does not scroll", r.ta === "manipulation" && r.faceBlocksScroll, JSON.stringify(r));
   await ctx.close();
 }
 

@@ -42,7 +42,7 @@ Run on 6 Dec 2026 against a local server; Chrome 14x headless. Final run: **23/2
 | T-15 | Performance | First load 1.28 MB in 19 requests, DOMContentLoaded 260 ms (local) | pass |
 | T-16 | Keyboard contact | Enter on the Telegram link opens Telegram (the runaway game is only for mouse and touch) | pass (added after the agentic review) |
 | T-17 | Phone address bar | On a phone, a height-only resize (address bar shows or hides at the page end) does not re-measure the pinned scenes; the idle language curtain is `visibility:hidden` | pass (added after the friend test) |
-| T-18 | Touch | Page zoom is off (`touch-action: pan-x pan-y`); a touch that starts on the avatar face is not turned into page scrolling | pass (added after the friend test) |
+| T-18 | Touch | Double-tap zoom is off (`touch-action: manipulation`); a touch that starts on the avatar face is not turned into page scrolling | pass (added after the friend test) |
 
 Other automated checks:
 
@@ -68,8 +68,9 @@ Other automated checks:
 | D13 | Agentic review | GitHub numbers inserted unescaped; avatar URL not checked; headers missing on error responses | `esc()` on numbers, avatar host whitelist, `Header always set`, HSTS, Permissions-Policy |
 | D14 | Friend test (M-06), iPhone | Footer jumped up and down at the end of the page | Safari's address bar fires `resize` near the end; the pinned scenes were re-measured from `innerHeight`, the page height changed and the cycle repeated. Phones now re-measure only when the width changes; test T-17 |
 | D15 | Friend test (M-06), iPhone | A red strip appeared at the bottom after scrolling back up | iOS Safari tints its toolbar from fixed elements at the screen edge; the red language curtain was only clipped, not hidden. It is now `visibility:hidden` when idle; test T-17 |
-| D16 | Friend test (M-06), iPhone | Double tap on buttons zoomed the page | `touch-action: pan-x pan-y` on the page and iOS `gesturestart` blocked; test T-18. Trade-off: pinch zoom is off, text stays at 16 px or more and the layout is checked down to 360 px |
+| D16 | Friend test (M-06), iPhone | Double tap on buttons zoomed the page | `touch-action: manipulation` on the page and iOS `gesturestart` blocked; test T-18. Trade-off: pinch zoom is off, text stays at 16 px or more and the layout is checked down to 360 px |
 | D17 | Friend test (M-06), iPhone | Pulling the avatar up or down scrolled the page instead | A non-passive `touchstart` cancels scrolling only when the touch starts on the face (transparent corners still scroll); test T-18 |
+| D18 | Owner, iPhone, live site | Fixes for D16 and D17 seemed to do nothing on the phone | InfinityFree sends `max-age=2592000`, so Safari kept the old JS; CSS and JS links now end in `?v=3`. Also: iOS honours only `touch-action: manipulation`, so double-tap zoom uses it; every tap now sets the avatar's gaze point |
 | D10 | T-14 (false positive) | Privacy regex for "ЕНТ" matched inside the word "СТУДЕНТ" | Regex limited to whole words |
 
 ## Manual user testing
@@ -81,16 +82,16 @@ Other automated checks:
 | M-03 | Owner | iPhone, Safari | Find education and subjects | Pass |
 | M-04 | Owner | iPhone, Safari (Netlify preview) | Scroll whole page | Found D6, fixed |
 | M-05 | Owner | Laptop | Move cursor, tap, pull the avatar | Found D9, fixed |
-| M-06 | FRIEND_NAME | FRIEND_DEVICE | Switch 3 languages, find school, open a project, find contact, play with avatar | Found D14 to D17, all fixed |
+| M-06 | Friend (non-developer) | iPhone, Safari | Switch 3 languages, find school, open a project, find contact, play with avatar | Found D14 to D17, all fixed |
 
 ## Deployed-site checks (InfinityFree)
 
 | ID | Check | Result |
 |---|---|---|
-| D-01 | `http://` redirects to `https://`, certificate valid | DEPLOY_PENDING |
-| D-02 | All three languages, assets, fonts and avatar load from the public URL; Kazakh letters render | DEPLOY_PENDING |
-| D-03 | `/no-such-page` returns the custom 404 page | DEPLOY_PENDING |
-| D-04 | Phone layout on the public URL | DEPLOY_PENDING |
+| D-01 | `http://` redirects to `https://`, certificate valid | Pass: http request ended on https; HSTS max-age=31536000, nosniff header present |
+| D-02 | All three languages, assets, fonts and avatar load from the public URL; Kazakh letters render | Pass: kk page, 839 Kazakh letters, WebGL avatar live |
+| D-03 | `/no-such-page` returns the custom 404 page | Pass: custom page in Geist, in the stored language |
+| D-04 | Phone layout on the public URL | Pass on iPhone after D14 to D18; host caches files 30 days, so asset URLs carry `?v=3` (D18) |
 
 ## Security and dependability review
 

@@ -226,6 +226,12 @@
       brush.px = px; brush.py = py;
     }
   }, { passive: true });
+  // On touch screens there is no cursor: every tap anywhere on the page becomes the point the eyes follow.
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") return;
+    mx = e.clientX; my = e.clientY; scrollUntil = 0; wake(performance.now());
+  }, true);
+  document.addEventListener("touchmove", function (e) { if (pressed) e.preventDefault(); }, { passive: false });
   // On touch screens a drag that starts on the face moves the face, not the page.
   wrap.addEventListener("touchstart", function (e) {
     var t = e.touches[0], uv = toUv(t.clientX, t.clientY);

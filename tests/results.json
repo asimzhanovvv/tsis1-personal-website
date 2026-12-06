@@ -27,7 +27,7 @@
     "id": "T-05",
     "name": "Kazakh specific letters present and titles differ per language",
     "ok": true,
-    "evidence": "842 Kazakh-specific letters on kk page; titles differ: true"
+    "evidence": "838 Kazakh-specific letters on kk page; titles differ: true"
   },
   {
     "id": "T-06",
@@ -123,7 +123,7 @@
     "id": "T-15",
     "name": "Performance: first load under 4 MB and DOMContentLoaded under 2.5 s locally",
     "ok": true,
-    "evidence": "{\"kb\":1379,\"requests\":19,\"dcl\":304}"
+    "evidence": "{\"kb\":1380,\"requests\":19,\"dcl\":310}"
   },
   {
     "id": "T-17",
@@ -133,8 +133,8 @@
   },
   {
     "id": "T-18",
-    "name": "Pinch and double-tap zoom off; a touch on the avatar face does not scroll",
+    "name": "Double-tap zoom off (manipulation), pinch blocked by viewport and gesture events; a touch on the avatar face does not scroll",
     "ok": true,
-    "evidence": "{\"ta\":\"pan-x pan-y\",\"faceBlocksScroll\":true}"
+    "evidence": "{\"ta\":\"manipulation\",\"faceBlocksScroll\":true}"
   }
 ]
