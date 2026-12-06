@@ -544,8 +544,10 @@
     S.vh = innerHeight;
     if (E.skillsPin) {
       if (desktop() || reduce) { E.skillsPin.style.height = ""; E.studyGrid.style.transform = ""; }
-      else { var sd = Math.max(0, E.studyGrid.scrollWidth - innerWidth + 40); E.skillsPin.dataset.dist = sd; E.skillsPin.style.height = (sd + S.vh) + "px"; }
+      else { E.skillsPin.style.height = ""; E.studyGrid.style.transform = ""; }
     }
+    // Phones: projects and skills are plain swipe carousels (no pinned scroll), so scrolling up and down never stalls
+    if (!desktop()) { E.projects.style.removeProperty("height"); E.projects.dataset.dist = 0; return; }
     if (reduce) { E.projects.style.height = ""; return; }
     var dist = Math.max(0, E.track.scrollWidth - innerWidth);
     E.projects.dataset.dist = dist;
@@ -600,7 +602,7 @@
 
       var pp = progress(E.projects), e = clamp((pp - .06) / .86, 0, 1);
       E.track.style.setProperty("--tx", (-lerp(e, ease(e), .3) * (+E.projects.dataset.dist || 0)).toFixed(1) + "px");
-      E.projects.style.setProperty("--pp", e.toFixed(3));
+      if (desktop()) E.projects.style.setProperty("--pp", e.toFixed(3));
       if (!fine) { autoPlay(); centreRow(); skillsScroll(); }
       if (desktop()) {
         var ap = progress(E.achieve);
@@ -638,6 +640,7 @@
   }
   /* Touch: skills carousel moves sideways while you scroll down */
   function skillsScroll() {
+    return; /* phones use native swipe now, see initSkillSwipe */
     var pin = E.skillsPin; if (!pin || desktop() || reduce) return;
     var dist = +pin.dataset.dist || 0, r = pin.getBoundingClientRect();
     var t = clamp(-r.top / Math.max(1, r.height - S.vh), 0, 1);
@@ -687,6 +690,11 @@
       cards.forEach(function (c) { c.classList.toggle("active", c === best); });
     };
     g.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+    var tr = E.track, rafP = 0;
+    tr.addEventListener("scroll", function () {
+      if (rafP) return;
+      rafP = requestAnimationFrame(function () { rafP = 0; var m = tr.scrollWidth - tr.clientWidth; E.projects.style.setProperty("--pp", (m > 0 ? tr.scrollLeft / m : 0).toFixed(3)); autoPlay(); });
+    }, { passive: true });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) pick(); }, { threshold: .5 }).observe(g);
   }
   var ticking = false;
@@ -786,7 +794,10 @@
       var h = slot.getBoundingClientRect(), s = sec.getBoundingClientRect(), bw = h.width, bh = h.height;
       var L = Math.max(s.left, 0) + 16, R = Math.min(s.right, innerWidth) - bw - 16;
       var Tp = Math.max(s.top, 84) + 10, B = Math.min(s.bottom, innerHeight) - bh - 16;
-      Tp = Math.max(Tp, h.top - 260); B = Math.min(B, h.top + 220);
+      var ph = $("#photo2"), em = $("#lnkEmail"), pr = ph ? ph.getBoundingClientRect() : null, er = em ? em.getBoundingClientRect() : null;
+      if (pr) Tp = Math.max(Tp, pr.top);
+      if (er) B = Math.min(B, er.top - bh - 14);
+      if (B < Tp) { Tp = Math.max(84, B - 200); }
       if (B < Tp) { Tp = Math.max(84, h.top - 160); B = Math.min(innerHeight - bh - 16, h.top + 160); }
       var best = null, ok = [];
       for (var k = 0; k < 30; k++) {

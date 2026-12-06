@@ -123,13 +123,13 @@
     "id": "T-15",
     "name": "Performance: first load under 4 MB and DOMContentLoaded under 2.5 s locally",
     "ok": true,
-    "evidence": "{\"kb\":1380,\"requests\":19,\"dcl\":310}"
+    "evidence": "{\"kb\":1381,\"requests\":19,\"dcl\":216}"
   },
   {
     "id": "T-17",
     "name": "Address bar resize keeps pinned scene heights; idle language curtain is hidden",
     "ok": true,
-    "evidence": "{\"before\":\"2973.4px|3329px\",\"after\":\"2973.4px|3329px\",\"curtain\":\"hidden\"}"
+    "evidence": "{\"before\":\"|\",\"after\":\"|\",\"curtain\":\"hidden\"}"
   },
   {
     "id": "T-18",

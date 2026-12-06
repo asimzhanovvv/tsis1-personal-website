@@ -66,11 +66,13 @@ Other automated checks:
 | D11 | Agentic review | Runaway Telegram button also cancelled keyboard activation | Keyboard clicks (`detail === 0`) are never blocked; test T-16 |
 | D12 | Agentic review | Terminal panel was an `aria-live` region updated every 38 ms | `aria-live="off"` |
 | D13 | Agentic review | GitHub numbers inserted unescaped; avatar URL not checked; headers missing on error responses | `esc()` on numbers, avatar host whitelist, `Header always set`, HSTS, Permissions-Policy |
-| D14 | Friend test (M-06), iPhone | Footer jumped up and down at the end of the page | Safari's address bar fires `resize` near the end; the pinned scenes were re-measured from `innerHeight`, the page height changed and the cycle repeated. Phones now re-measure only when the width changes; test T-17 |
-| D15 | Friend test (M-06), iPhone | A red strip appeared at the bottom after scrolling back up | iOS Safari tints its toolbar from fixed elements at the screen edge; the red language curtain was only clipped, not hidden. It is now `visibility:hidden` when idle; test T-17 |
-| D16 | Friend test (M-06), iPhone | Double tap on buttons zoomed the page | `touch-action: manipulation` on the page and iOS `gesturestart` blocked; test T-18. Trade-off: pinch zoom is off, text stays at 16 px or more and the layout is checked down to 360 px |
-| D17 | Friend test (M-06), iPhone | Pulling the avatar up or down scrolled the page instead | A non-passive `touchstart` cancels scrolling only when the touch starts on the face (transparent corners still scroll); test T-18 |
-| D18 | Owner, iPhone, live site | Fixes for D16 and D17 seemed to do nothing on the phone | InfinityFree sends `max-age=2592000`, so Safari kept the old JS; CSS and JS links now end in `?v=3`. Also: iOS honours only `touch-action: manipulation`, so double-tap zoom uses it; every tap now sets the avatar's gaze point |
+| D14 | Friend test M-06 (Viktor), iPhone | Footer jumped up and down at the end of the page | Safari's address bar fires `resize` near the end; the pinned scenes were re-measured from `innerHeight`, the page height changed and the cycle repeated. Phones now re-measure only when the width changes; test T-17 |
+| D15 | Friend test M-06 (Viktor), iPhone | A red strip appeared at the bottom after scrolling back up | iOS Safari tints its toolbar from fixed elements at the screen edge; the red language curtain was only clipped, not hidden. It is now `visibility:hidden` when idle; test T-17 |
+| D16 | Friend test M-06 (Viktor), iPhone | Double tap on buttons zoomed the page | `touch-action: manipulation` on the page and iOS `gesturestart` blocked; test T-18. Trade-off: pinch zoom is off, text stays at 16 px or more and the layout is checked down to 360 px |
+| D17 | Friend test M-06 (Viktor), iPhone | Pulling the avatar up or down scrolled the page instead | A non-passive `touchstart` cancels scrolling only when the touch starts on the face (transparent corners still scroll); test T-18 |
+| D18 | Owner, iPhone, live site | Fixes for D16 and D17 seemed to do nothing on the phone | InfinityFree sends `max-age=2592000`, so Safari kept the old JS; CSS and JS links now end in `?v=4`. Also: iOS honours only `touch-action: manipulation`, so double-tap zoom uses it; every tap now sets the avatar's gaze point |
+| D19 | Friend test M-06 (Viktor), iPhone, live site | Scrolling up through Projects and Skills stalled: both were pinned scenes that moved sideways while you scrolled down | On phones both are now native swipe carousels with snap; the next card peeks in so visitors see there is more |
+| D20 | Friend test M-06 (Viktor), iPhone | The runaway Telegram button sometimes landed on the Email or GitHub button, so a tap opened the wrong link | Hops are limited to the area between the contact photo and the top of the Email button |
 | D10 | T-14 (false positive) | Privacy regex for "ЕНТ" matched inside the word "СТУДЕНТ" | Regex limited to whole words |
 
 ## Manual user testing
@@ -82,7 +84,7 @@ Other automated checks:
 | M-03 | Owner | iPhone, Safari | Find education and subjects | Pass |
 | M-04 | Owner | iPhone, Safari (Netlify preview) | Scroll whole page | Found D6, fixed |
 | M-05 | Owner | Laptop | Move cursor, tap, pull the avatar | Found D9, fixed |
-| M-06 | Friend (non-developer) | iPhone, Safari | Switch 3 languages, find school, open a project, find contact, play with avatar | Found D14 to D17, all fixed |
+| M-06 | Viktor (friend, non-developer) | iPhone, Safari | Switch 3 languages, find school, open a project, find contact, play with avatar | Found D14 to D17, D19 and D20, all fixed |
 
 ## Deployed-site checks (InfinityFree)
 
@@ -91,7 +93,7 @@ Other automated checks:
 | D-01 | `http://` redirects to `https://`, certificate valid | Pass: http request ended on https; HSTS max-age=31536000, nosniff header present |
 | D-02 | All three languages, assets, fonts and avatar load from the public URL; Kazakh letters render | Pass: kk page, 839 Kazakh letters, WebGL avatar live |
 | D-03 | `/no-such-page` returns the custom 404 page | Pass: custom page in Geist, in the stored language |
-| D-04 | Phone layout on the public URL | Pass on iPhone after D14 to D18; host caches files 30 days, so asset URLs carry `?v=3` (D18) |
+| D-04 | Phone layout on the public URL | Pass on iPhone after D14 to D20; host caches files 30 days, so asset URLs carry a version query (D18) |
 
 ## Security and dependability review
 
