@@ -21,7 +21,7 @@
 
 ## Automated tests (`tests/site.test.mjs`, Playwright 1.x + axe-core 4)
 
-Run on 6 Dec 2026 against a local server; Chrome 14x headless. Final run: **21/21 passed** (`tests/results.json`).
+Run on 6 Dec 2026 against a local server; Chrome 14x headless. Final run: **23/23 passed** (`tests/results.json`).
 
 | ID | Area | What is checked | Evidence (final run) |
 |---|---|---|---|
@@ -41,6 +41,8 @@ Run on 6 Dec 2026 against a local server; Chrome 14x headless. Final run: **21/2
 | T-14 | Privacy | No phone, student ID, GPA, ENT, home address in any language | none found |
 | T-15 | Performance | First load 1.28 MB in 19 requests, DOMContentLoaded 260 ms (local) | pass |
 | T-16 | Keyboard contact | Enter on the Telegram link opens Telegram (the runaway game is only for mouse and touch) | pass (added after the agentic review) |
+| T-17 | Phone address bar | On a phone, a height-only resize (address bar shows or hides at the page end) does not re-measure the pinned scenes; the idle language curtain is `visibility:hidden` | pass (added after the friend test) |
+| T-18 | Touch | Page zoom is off (`touch-action: pan-x pan-y`); a touch that starts on the avatar face is not turned into page scrolling | pass (added after the friend test) |
 
 Other automated checks:
 
@@ -64,6 +66,10 @@ Other automated checks:
 | D11 | Agentic review | Runaway Telegram button also cancelled keyboard activation | Keyboard clicks (`detail === 0`) are never blocked; test T-16 |
 | D12 | Agentic review | Terminal panel was an `aria-live` region updated every 38 ms | `aria-live="off"` |
 | D13 | Agentic review | GitHub numbers inserted unescaped; avatar URL not checked; headers missing on error responses | `esc()` on numbers, avatar host whitelist, `Header always set`, HSTS, Permissions-Policy |
+| D14 | Friend test (M-06), iPhone | Footer jumped up and down at the end of the page | Safari's address bar fires `resize` near the end; the pinned scenes were re-measured from `innerHeight`, the page height changed and the cycle repeated. Phones now re-measure only when the width changes; test T-17 |
+| D15 | Friend test (M-06), iPhone | A red strip appeared at the bottom after scrolling back up | iOS Safari tints its toolbar from fixed elements at the screen edge; the red language curtain was only clipped, not hidden. It is now `visibility:hidden` when idle; test T-17 |
+| D16 | Friend test (M-06), iPhone | Double tap on buttons zoomed the page | `touch-action: pan-x pan-y` on the page and iOS `gesturestart` blocked; test T-18. Trade-off: pinch zoom is off, text stays at 16 px or more and the layout is checked down to 360 px |
+| D17 | Friend test (M-06), iPhone | Pulling the avatar up or down scrolled the page instead | A non-passive `touchstart` cancels scrolling only when the touch starts on the face (transparent corners still scroll); test T-18 |
 | D10 | T-14 (false positive) | Privacy regex for "ЕНТ" matched inside the word "СТУДЕНТ" | Regex limited to whole words |
 
 ## Manual user testing
@@ -75,7 +81,7 @@ Other automated checks:
 | M-03 | Owner | iPhone, Safari | Find education and subjects | Pass |
 | M-04 | Owner | iPhone, Safari (Netlify preview) | Scroll whole page | Found D6, fixed |
 | M-05 | Owner | Laptop | Move cursor, tap, pull the avatar | Found D9, fixed |
-| M-06 | FRIEND_NAME | FRIEND_DEVICE | Switch 3 languages, find school, open a project, find contact, play with avatar | FRIEND_RESULT |
+| M-06 | FRIEND_NAME | FRIEND_DEVICE | Switch 3 languages, find school, open a project, find contact, play with avatar | Found D14 to D17, all fixed |
 
 ## Deployed-site checks (InfinityFree)
 
