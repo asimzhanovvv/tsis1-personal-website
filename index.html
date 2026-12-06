@@ -19,6 +19,9 @@
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/style-v4.css">
+  <link rel="preload" as="image" href="assets/img/avatar/rest.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/avatar/atlas-768.webp" media="(min-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/avatar/atlas-448.webp" media="(max-width: 759px)">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="ui.skip">Перейти к содержимому</a>
@@ -99,6 +102,7 @@
           </div>
         </div>
         <figure class="hero__portrait" id="portrait"></figure>
+        <div class="avatar" id="avatar" aria-hidden="true"><img id="avatarImg" alt="" width="1024" height="1024" decoding="async" fetchpriority="high"><canvas id="avatarGl"></canvas></div>
         <dl class="hero__meta">
           <div><dt>01</dt><dd data-i18n="hero.eyebrow"></dd></div>
           <div><dt>02</dt><dd data-i18n="hero.city"></dd></div>
@@ -316,6 +320,7 @@
 
   <script src="assets/js/content.js"></script>
   <script src="assets/js/content-v4.js"></script>
+  <script src="assets/js/avatar.js"></script>
   <script src="assets/js/main-v4.js"></script>
 </body>
 </html>
