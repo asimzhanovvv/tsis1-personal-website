@@ -297,7 +297,7 @@
     var keys = Object.keys(d.langs).sort(function (a, b) { return d.langs[b] - d.langs[a]; });
     box.innerHTML = '<div class="gh__bar">' + ICON.gh + "<span>github.com/" + esc(d.login) + '</span><a href="https://github.com/' + esc(d.login) + '" target="_blank" rel="noopener noreferrer">' + esc(g.open) + " ↗</a></div>" +
       '<div class="gh__me"><img src="' + esc(d.avatar) + '" alt="" width="64" height="64" loading="lazy" decoding="async"><div><b>' + esc(d.name || d.login) + "</b><span>@" + esc(d.login) + "</span></div></div>" +
-      '<div class="gh__stats"><span><b>' + d.repos + "</b> " + esc(g.repos) + "</span>" + (d.followers != null ? "<span><b>" + d.followers + "</b> " + esc(g.followers) + "</span>" : "") + "</div>" +
+      '<div class="gh__stats"><span><b>' + esc(+d.repos || 0) + "</b> " + esc(g.repos) + "</span>" + (d.followers != null ? "<span><b>" + esc(+d.followers || 0) + "</b> " + esc(g.followers) + "</span>" : "") + "</div>" +
       '<div class="gh__langs" title="' + esc(g.langs) + '">' + keys.map(function (k) { return '<i style="width:' + (d.langs[k] / tot * 100) + "%;background:" + (LANG_COLORS[k] || LANG_COLORS.Other) + '"></i>'; }).join("") + "</div>" +
       '<div class="gh__legend">' + keys.slice(0, 5).map(function (k) { return '<span style="--c:' + (LANG_COLORS[k] || LANG_COLORS.Other) + '">' + esc(k) + "</span>"; }).join("") + "</div>" +
       '<div class="gh__list"><p>' + esc(g.recent) + "</p>" + d.list.map(function (r) {
@@ -311,7 +311,7 @@
       .then(function (res) {
         var me = res[0], repos = res[1].filter(function (r) { return !r.fork; }), langs = {};
         repos.forEach(function (r) { if (r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
-        ghData = { login: me.login, name: me.name, avatar: me.avatar_url, repos: me.public_repos, followers: me.followers, langs: langs,
+        ghData = { login: me.login, name: me.name, avatar: /^https:\/\/avatars\.githubusercontent\.com\//.test(me.avatar_url || "") ? me.avatar_url : "https://github.com/" + u + ".png?size=120", repos: me.public_repos, followers: me.followers, langs: langs,
           list: repos.slice(0, 5).map(function (r) { return { n: r.name, l: r.language }; }) };
         renderGitHub();
       }).catch(function () { /* keep the static fallback */ });
@@ -802,7 +802,8 @@
     }
     btn.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") escape(e.clientX, e.clientY); });
     btn.addEventListener("pointerdown", function (e) { if (!caught) { e.preventDefault(); escape(e.clientX, e.clientY); } });
-    btn.addEventListener("click", function (e) { if (!caught) { e.preventDefault(); escape(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); } });
+    /* keyboard activation (detail === 0) always opens Telegram: the game is only for mouse and touch */
+    btn.addEventListener("click", function (e) { if (!caught && e.detail !== 0) { e.preventDefault(); escape(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); } });
   }
   function photoSlot(box, src, label) {
     if (!box) return;

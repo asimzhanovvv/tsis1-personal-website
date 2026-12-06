@@ -122,6 +122,16 @@ for (const lang of ["en", "kk"]) {
   await ctx.close();
 }
 
+// T-16 Keyboard users reach Telegram directly (review finding R1): a keyboard click is not cancelled by the runaway game
+{
+  const { ctx, page } = await open("en");
+  const r = await page.evaluate(() => { const a = document.getElementById("lnkTelegram"); let prevented = null;
+    a.addEventListener("click", e => { prevented = e.defaultPrevented; e.preventDefault(); }, { once: true });
+    a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 0 })); return { href: a.getAttribute("href"), prevented }; });
+  record("T-16", "Keyboard activation of the Telegram link is not blocked", r.prevented === false && /t\.me/.test(r.href), JSON.stringify(r));
+  await ctx.close();
+}
+
 // T-11 Error handling: 404 page is styled, localized and links home
 {
   const ctx = await browser.newContext(); const page = await ctx.newPage();

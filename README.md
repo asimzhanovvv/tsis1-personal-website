@@ -8,7 +8,7 @@ with scroll-driven motion and a living 3D avatar that follows your cursor.
 [![Live site](https://img.shields.io/badge/live-HTTPS-9a0f27?style=for-the-badge)](LIVE_URL)
 ![Languages](https://img.shields.io/badge/languages-kk%20%7C%20ru%20%7C%20en-0b0b0c?style=for-the-badge)
 ![Stack](https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20vanilla%20JS-0b0b0c?style=for-the-badge)
-![Tests](https://img.shields.io/badge/automated%20checks-20%2F20-2ea043?style=for-the-badge)
+![Tests](https://img.shields.io/badge/automated%20checks-21%2F21-2ea043?style=for-the-badge)
 
 <img src="docs/img/hero-light-en.png" alt="Home screen in English, light theme, with the 3D avatar on the right" width="100%">
 
@@ -68,7 +68,7 @@ npm i playwright axe-core
 node tests/site.test.mjs http://localhost:8000/
 ```
 
-20 checks: navigation anchors, three languages (lang attribute, title, description, no empty labels), Kazakh letters, in-place language switching, no horizontal overflow at 360 to 1440 px, safe external links, axe-core WCAG 2.1 AA, keyboard use, localised 404 page, WebGL fallback, reduced motion, a privacy scan and a page-weight budget. Results are written to `tests/results.json`.
+21 checks: navigation anchors, three languages (lang attribute, title, description, no empty labels), Kazakh letters, in-place language switching, no horizontal overflow at 360 to 1440 px, safe external links, axe-core WCAG 2.1 AA, keyboard use, localised 404 page, WebGL fallback, reduced motion, a privacy scan a page-weight budget and keyboard access to the Telegram link. Results are written to `tests/results.json`.
 
 ## Deploy
 

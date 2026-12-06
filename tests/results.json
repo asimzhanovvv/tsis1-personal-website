@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T-01",
+    "name": "Navigation anchors resolve to sections",
+    "ok": true,
+    "evidence": "19 links, broken: []"
+  },
+  {
+    "id": "T-02",
+    "name": "Language kk: lang attr, title, description, no empty labels, no JS errors",
+    "ok": true,
+    "evidence": "lang=kk; title=\"Радмир Асимжанов · ҚБТУ студенті, Ақпараттық жүйелер\"; empty=0; errors=0"
+  },
+  {
+    "id": "T-03",
+    "name": "Language ru: lang attr, title, description, no empty labels, no JS errors",
+    "ok": true,
+    "evidence": "lang=ru; title=\"Радмир Асимжанов · студент КБТУ, Информационные системы\"; empty=0; errors=0"
+  },
+  {
+    "id": "T-04",
+    "name": "Language en: lang attr, title, description, no empty labels, no JS errors",
+    "ok": true,
+    "evidence": "lang=en; title=\"Radmir Assimzhanov · Information Systems student at KBTU\"; empty=0; errors=0"
+  },
+  {
+    "id": "T-05",
+    "name": "Kazakh specific letters present and titles differ per language",
+    "ok": true,
+    "evidence": "842 Kazakh-specific letters on kk page; titles differ: true"
+  },
+  {
+    "id": "T-06",
+    "name": "Language menu switches in place (same section stays on screen) and remembers choice",
+    "ok": true,
+    "evidence": "lang=kk, section on screen after switch=projects, stored=kk, url=?lang=kk"
+  },
+  {
+    "id": "T-07",
+    "name": "No horizontal overflow at 360px",
+    "ok": true,
+    "evidence": "scrollWidth-innerWidth=0"
+  },
+  {
+    "id": "T-07",
+    "name": "No horizontal overflow at 390px",
+    "ok": true,
+    "evidence": "scrollWidth-innerWidth=0"
+  },
+  {
+    "id": "T-07",
+    "name": "No horizontal overflow at 768px",
+    "ok": true,
+    "evidence": "scrollWidth-innerWidth=0"
+  },
+  {
+    "id": "T-07",
+    "name": "No horizontal overflow at 1024px",
+    "ok": true,
+    "evidence": "scrollWidth-innerWidth=0"
+  },
+  {
+    "id": "T-07",
+    "name": "No horizontal overflow at 1440px",
+    "ok": true,
+    "evidence": "scrollWidth-innerWidth=0"
+  },
+  {
+    "id": "T-08",
+    "name": "External links safe; Telegram, email, GitHub contacts present",
+    "ok": true,
+    "evidence": "{\"ext\":29,\"unsafe\":[],\"tg\":true,\"mail\":true,\"gh\":true}"
+  },
+  {
+    "id": "T-09",
+    "name": "axe-core WCAG 2.1 AA (en)",
+    "ok": true,
+    "evidence": "[]"
+  },
+  {
+    "id": "T-09",
+    "name": "axe-core WCAG 2.1 AA (kk)",
+    "ok": true,
+    "evidence": "[]"
+  },
+  {
+    "id": "T-10",
+    "name": "Keyboard: first Tab reaches a link, language menu opens with Enter, all images have alt",
+    "ok": true,
+    "evidence": "first=[\"A\",\"Skip to content\",\"#main\"], menu expanded=true, images without alt=0"
+  },
+  {
+    "id": "T-16",
+    "name": "Keyboard activation of the Telegram link is not blocked",
+    "ok": true,
+    "evidence": "{\"href\":\"https://t.me/kenzorh\",\"prevented\":false}"
+  },
+  {
+    "id": "T-11",
+    "name": "Custom 404 page: Geist font, Kazakh text, link home",
+    "ok": true,
+    "evidence": "{\"font\":\"Geist, ui-sans-serif, system-ui, -apple-system, \\\"Segoe UI\\\", sans-serif\",\"h1\":\"Бет табылмады\",\"home\":\"/\",\"lang\":\"kk\"}"
+  },
+  {
+    "id": "T-12",
+    "name": "No WebGL: static avatar picture shown, no JS errors",
+    "ok": true,
+    "evidence": "{\"live\":false,\"img\":true,\"visible\":\"visible\"} errors=0"
+  },
+  {
+    "id": "T-13",
+    "name": "prefers-reduced-motion is detected (idle avatar acts off, CSS animations shortened)",
+    "ok": true,
+    "evidence": "matches=true"
+  },
+  {
+    "id": "T-14",
+    "name": "Privacy scan: no phone, student ID, grades, ENT score or home address",
+    "ok": true,
+    "evidence": "none found in kk/ru/en text"
+  },
+  {
+    "id": "T-15",
+    "name": "Performance: first load under 4 MB and DOMContentLoaded under 2.5 s locally",
+    "ok": true,
+    "evidence": "{\"kb\":1378,\"requests\":19,\"dcl\":332}"
+  }
+]
